@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi puesto en campaña</title>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;700&display=swap');
+:root{--bg:#f4efe4;--ink:#1d2b24;--card:#fffdf8;--mut:#66706a;--line:#e6dfcf;--ac:#146247;--wa:#b8431f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:12px 14px 56px}
+header{position:relative;overflow:hidden;border-radius:28px;background:#0f4a37;color:#fff8e8;min-height:300px;display:flex;align-items:flex-end}
+header svg{position:absolute;inset:0;width:100%;height:100%}header div{position:relative;padding:24px}
+header h1{margin:0;font:700 clamp(38px,9vw,60px)/1 Fraunces,Georgia,serif;max-width:9em}header p{margin:10px 0 0;max-width:30em;opacity:.92}
+nav{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;cursor:pointer;text-align:left;padding:10px 14px}
+button:focus-visible{outline:3px solid #e8a317}
+nav button{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;font-size:12px;line-height:1.15;padding:10px 2px;font-weight:500}
+nav svg{width:21px;height:21px}nav button.on{background:var(--ink);border-color:var(--ink);color:#fff8e8}
+h2{font:700 29px/1.15 Fraunces,Georgia,serif;margin:14px 0}.m{color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+.grid button{min-height:138px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:16px;border:0;border-radius:22px;font:600 19px/1.15 Fraunces,Georgia,serif;color:var(--fg);background:var(--c);transition:transform .15s,box-shadow .15s}
+.grid button:hover{transform:translateY(-4px);box-shadow:0 14px 26px #0002}.grid svg{width:36px;height:36px;stroke-width:1.6}
+.Dirección{--c:#14503c;--fg:#fff8e8}.Mensaje{--c:#d9542b;--fg:#fff8ef}.Territorio{--c:#eab02c;--fg:#2b2106}.Operación{--c:#2f4a8c;--fg:#f3f6ff}.Soporte{--c:#7b3b52;--fg:#fff2f4}
+.top{border-radius:24px;padding:26px 22px;background:var(--c);color:var(--fg)}.top svg{width:52px;height:52px;stroke-width:1.4}.top h2{margin:12px 0 6px;font-size:34px}.top p{margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin:12px 0}.card p{margin:10px 0}
+.box{background:var(--card);border-radius:24px;padding:22px;margin:14px 0;box-shadow:0 10px 30px #3a2a0a14}
+label{display:flex;gap:14px;padding:14px 16px;margin:8px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;cursor:pointer}
+label:has(:checked){border-color:var(--ac);background:#e3f0e6}input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--ac)}label small{display:block;color:var(--mut)}
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.weeks button{text-align:center;padding:12px 4px;font-size:14px}
+.op{display:block;width:100%;padding:15px 18px;margin:9px 0;font-weight:500}.op:hover:enabled{border-color:var(--ink)}
+.g{margin:22px 0 10px;font:700 20px Fraunces,Georgia,serif;color:var(--ac)}.card .g{margin:0}
+.act{background:var(--ac);color:#fff;border:0;border-radius:99px;padding:13px 24px;font-weight:700;margin-top:12px}
+@media(max-width:520px){nav{grid-template-columns:repeat(3,1fr)}}
+</style></head><body><main>
+<header><svg viewBox="0 0 760 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="610" cy="96" r="62" fill="#eab02c"/><path d="M300 300L500 112L700 300Z" fill="#1d6b50"/><path d="M456 154L500 112L546 156L524 148L508 164L492 147L476 161Z" fill="#fff8e8"/><path d="M430 300Q560 170 760 214V300Z" fill="#d9542b"/><path d="M520 300Q640 232 760 252V300Z" fill="#7b3b52"/><g fill="#fff8e8"><circle cx="640" cy="236" r="10"/><circle cx="672" cy="246" r="10"/><circle cx="704" cy="234" r="10"/><path d="M626 278q14-38 28 0zM658 288q14-38 28 0zM690 276q14-38 28 0z"/></g></svg><div><h1>Mi puesto en campaña</h1><p>Cada persona sabe qué le toca. Para equipos de cualquier candidatura.</p></div></header>
+<nav id="nav"></nav><div id="view"></div>
+</main><script>
+const R=[
+['','Gerente de Campaña','Dirección','Mantener la campaña en la estrategia y supervisar a los equipos.','Candidato','Todas las coordinaciones','Cuidar que todo siga la estrategia|Dirigir el diseño de la agenda|Coordinar reuniones del candidato con las coordinaciones|Aprobar eventos y gastos|Informar al candidato las decisiones'],
+['','Conductor','Dirección','Movilizar al candidato con seguridad.','Gerente y candidato','Asistente','Mantener el vehículo en buen estado|Cumplir las normas de tránsito y seguridad|Avisar fallas a tiempo|Reportar de inmediato cualquier accidente|Guardar reserva'],
+['','Asistente del Candidato','Dirección','Acompañar al candidato y organizar su día.','Candidato y Gerente','Gerente, Logístico','Acompañar al candidato|Apoyar llamadas y mensajes|Organizar la agenda|Coordinar la atención a militancia y regiones'],
+['','Tesorero','Soporte','Pagar a tiempo y rendir cuentas según las reglas del CNE.','Gerente','Jurídico, Día E','Hacer el plan financiero y el presupuesto|Recaudar y registrar los recursos|Pagar las obligaciones|Cargar la información en Cuentas Claras|Guardar soportes y atender auditoría'],
+['','Jefe de debate','Mensaje','Preparar las apariciones públicas y actuar como vocero.','Gerente','Programático, Comunicaciones','Preparar el discurso con el programa|Liderar foros y debates|Entrenar voceros|Anticipar crisis|Manejar la relación con líderes y medios'],
+['','Comunicaciones','Mensaje','Posicionar la imagen ante la opinión pública.','Gerente','Programático, Opinión','Diseñar la estrategia de comunicación|Administrar las redes|Crear las piezas|Agendar entrevistas y ruedas de prensa|Mantener claros los canales internos'],
+['','Programático','Mensaje','Ordenar los contenidos de la campaña.','Gerente','Comunicaciones','Hacer el diagnóstico del territorio|Definir líneas temáticas|Redactar el programa de gobierno|Convocar mesas con expertos|Alinear contenidos con Comunicaciones'],
+['','Generación de Opinión','Mensaje','Aprovechar los hechos políticos en el debate público.','Gerente','Comunicaciones, Jefe de debate','Liderar el plan de medios del debate|Proponer temas para públicos nuevos|Identificar debates para el candidato|Poner en marcha acciones diferenciales'],
+['','Logístico','Operación','Hacer que cada evento funcione.','Gerente','Asistente, proveedores','Planear eventos según la agenda|Armar equipo de avanzada|Coordinar proveedores y refrigerios|Recoger e inventariar equipos|Reportar novedades'],
+['','Voluntariado','Operación','Sumar voluntarios y mantenerlos motivados.','Gerente','Todos los equipos','Abrir canales para quien quiera ayudar|Planear la ruta del voluntario|Asignarlo según habilidades e interés|Reconocer su aporte'],
+['','Político','Territorio','Trazar la ruta política y las alianzas.','Gerente','Territorial, Día E','Hacer el mapa de actores|Armar la línea de tiempo|Gestionar aliados, avales y apoyos|Proponer la estructura del día E'],
+['','Base de datos','Operación','Tener datos confiables y protegidos.','Gerente','Territorial, Día E','Recoger datos con autorización de cada persona|Depurar y verificar|Organizar el call center|Movilizar en digital|Ubicar votantes por zona'],
+['','Jurídico','Soporte','Prevenir riesgos legales.','Gerente','Todos, en especial Tesorería','Asesorar a todo el equipo|Revisar documentos y acciones|Prevenir y corregir riesgos|Vigilar reportes a entes de control|Representar a la campaña en procesos'],
+['','Poblacional','Territorio','Dialogar con grupos de población y sumar actores.','Gerente','Territorial, Programático','Caracterizar cada grupo|Crear y dirigir los grupos de apoyo|Proponer eventos por grupo|Identificar sus necesidades'],
+['','Territorial','Territorio','Cuidar y multiplicar los liderazgos en cada zona.','Gerente','Político, Día E','Mapear actores por ubicación|Fidelizar líderes|Atender sus expectativas y necesidades|Entregar información de testigos al Día E'],
+['','Día E','Territorio','Operar el día de la elección.','Gerente','Político, Jurídico, Tesorería','Verificar puestos de votación y DIVIPOL|Organizar testigos y voluntarios|Planear rutas, refrigerios e hidratación|Preparar reclamaciones con Jurídico|Rendir informe a Tesorería']];
+const C=[
+['Alguien quiere donar dinero a la campaña.',3,[0,9],'Tesorería recauda, registra y soporta. Jurídico revisa si se puede recibir.'],
+['Invitan al candidato a un foro de la universidad.',4,[8,1],'El Jefe de debate prepara discurso y apariciones.'],
+['Circula un video falso en redes.',5,[13,8],'Comunicaciones responde en redes, junto con Jefe de debate y Jurídico.'],
+['Llega una citación de una autoridad.',12,[3,10],'Todo asunto legal pasa por Jurídico.'],
+['Faltan sillas y sonido para el encuentro de mañana.',8,[9,2],'Logístico coordina proveedores y montaje.'],
+['Una vecina quiere ayudar los fines de semana.',9,[11,14],'Voluntariado la recibe y la ubica según sus habilidades.'],
+['Un líder de vereda pide respuesta a una necesidad.',14,[1,5],'Territorial atiende y gestiona, sin ofrecer nada a cambio de votos.'],
+['Hay que escribir las propuestas de empleo.',6,[11,8],'Programático ordena contenidos y redacta el programa.'],
+['Los jóvenes piden un espacio propio.',13,[3,12],'Poblacional organiza agenda por grupos.'],
+['Falta un testigo en un puesto de votación.',15,[5,2],'El Día E dirige a testigos y voluntarios.'],
+['Otro partido ofrece una alianza.',10,[9,1],'El Político gestiona aliados; decide con Gerencia y candidato.'],
+['Hay teléfonos repetidos y sin autorización en las listas.',11,[5,8],'Base de datos depura y verifica. Sin autorización no se usan.']];
+const W=['Arranque','Campaña','Última semana','Día E'];
+const WT=[['Leer mi misión y mis tareas','Saber a quién reporto','Armar mi equipo de apoyo','Escribir mi plan y fechas'],['Reunión semanal con la Gerencia','Cumplir los compromisos del acta','Coordinar con los equipos cruzados','Reportar riesgos a tiempo'],['Confirmar responsables y reemplazos','Revisar pendientes legales y de gastos','Probar el plan del día E','Cuidar al equipo'],['Llegar temprano a mi punto','Tener los contactos a mano','Reportar novedades por el canal definido','Entregar soportes e informe']];
+const X=[
+['Contador(a) público(a)','Lleva la contabilidad, firma los informes y apoya Cuentas Claras.','Legal'],
+['Responsable de datos personales','Autorizaciones, política de tratamiento, base segura y respuesta a reclamos.','Recomendado por norma de datos'],
+['Enlace de testigos y escrutinios','Recluta, capacita y acredita testigos con la organización que avala.','Opcional'],
+['Responsable de propaganda y permisos','Vigila fechas, vallas, permisos y contratos de pauta.','Opcional'],
+['Vocería suplente','Habla cuando el candidato no está.','Opcional'],
+['Redes y escucha ciudadana','Responde mensajes y detecta rumores o videos falsos.','Opcional'],
+['Audiovisual y diseño','Fotos, video y piezas.','Opcional'],
+['Enlace de mujeres y enfoque de género','Agenda propia y ruta ante violencia política contra las mujeres.','Opcional'],
+['Enlace de juventudes','Agenda, voceros y voluntariado joven.','Opcional'],
+['Seguridad del equipo','Recorridos, riesgos y contacto con autoridades.','Opcional'],
+['Archivo y actas','Actas, compromisos y soportes en orden.','Opcional']];
+const L=[
+['Gerente de campaña','Lo exige el art. 25 de la Ley 1475 de 2011 cuando el monto máximo de gastos supera 200 salarios mínimos. Administra los recursos de fuentes privadas.'],
+['Cuenta única bancaria','En los mismos casos, el dinero entra y sale por esa cuenta, a nombre del gerente.'],
+['Contabilidad y Cuentas Claras','Con contador público y soportes. El informe individual se presenta dentro del mes siguiente a la elección.'],
+['Datos personales','Ley 1581 de 2012 y Circular 002 de 2026 de la SIC. La orientación política es un dato sensible.'],
+['Fechas de propaganda 2027','Inscripción: 30 de junio a 31 de julio. Espacio público: desde el 31 de julio. Medios: 60 días antes. Elección: 31 de octubre.'],
+['Encuestas','La Ley 2494 de 2025 regula quién las hace y cómo se publican. No difundan sondeos propios como encuestas.'],
+['Nada a cambio de votos','Ofrecer o entregar beneficios por el voto es delito (art. 390 del Código Penal).']];
+const team={};
+function equipo(){const all=[...R.map(r=>[r[1],r[3],'Manual']),...X];
+ $('view').innerHTML=`<h2>Armar mi equipo</h2><p class="m">Marque los roles que le sirven. Una persona puede asumir varios, según la norma y el tamaño de la campaña.</p>`+all.map((a,i)=>`<label><input type="checkbox" data-e="${i}" ${team[i]?'checked':''}><span>${a[0]}<small>${a[2]=='Manual'?'':a[2]+'. '}${a[1]}</small></span></label>`).join('')+`<button class="act" data-list>Ver mi equipo</button><div id="out"></div>`;}
+function legal(){$('view').innerHTML='<h2>Lo que no puede faltar</h2><p class="m">Resumen a diciembre de 2026. No reemplaza al jurídico: revisen las resoluciones que expidan el CNE y la Registraduría para 2027.</p>'+L.map(l=>`<div class="card"><div class="g">${l[0]}</div><p>${l[1]}</p></div>`).join('');}
+const ic=a=>a.split(' ').map(n=>`<i data-lucide="${n}"></i>`);
+const I=ic('compass car calendar-days wallet mic megaphone book-open newspaper tent hand-heart handshake database scale users map vote'),TI=ic('id-card list-checks shield-check circle-help calendar-check network');
+let tab=0,sel=null,q=0,pts=0,week=0,order=[];const done={};
+const $=id=>document.getElementById(id),mix=a=>a.sort(()=>Math.random()-.5);
+const T=['Mi cargo','Armar equipo','Lo legal','¿A quién le toca?','Mi semana','Mapa'];
+function go(t){tab=t;$('nav').innerHTML=T.map((n,i)=>`<button data-t="${i}" class="${i==t?'on':''}">${TI[i]}${n}</button>`).join('');[cargos,equipo,legal,caso,semana,mapa][t]();if(window.lucide)lucide.createIcons();}
+const pick=()=>`<div class="grid">${R.map((r,i)=>`<button class="${r[2]}" data-r="${i}">${I[i]}<span>${r[1]}</span></button>`).join('')}</div>`;
+function cargos(){if(sel==null){$('view').innerHTML='<h2>¿Cuál es tu cargo?</h2>'+pick();return}const r=R[sel];
+ $('view').innerHTML=`<button data-back>← Otros cargos</button><div class="top ${r[2]}">${I[sel]}<h2>${r[1]}</h2><p>${r[3]}</p></div><div class="card"><p class="m"><b>Reporta a:</b> ${r[4]}${sel>2?' (propuesto)':''}<br><b>Se coordina con:</b> ${r[5]}</p><div class="g">Mis tareas</div>${r[6].split('|').map(x=>`<p>— ${x}</p>`).join('')}</div>`;}
+function caso(){if(!order.length){order=mix(C.map((_,i)=>i));q=0;pts=0}
+ if(q==C.length){const ok=pts>=10;$('view').innerHTML=`<div class="box"><h2>${pts} de ${C.length}</h2><p>${ok?'¡Equipo listo!':'Repasa los cargos y vuelve a intentar.'}</p><button class="act" data-again>Jugar otra vez</button></div>`;return}
+ const c=C[order[q]];$('view').innerHTML=`<p class="m">Caso ${q+1} de ${C.length} · Aciertos ${pts}</p><h2>${c[0]}</h2>${mix([c[1],...c[2]]).map(i=>`<button class="op" data-a="${i}">${R[i][1]}</button>`).join('')}<div id="fb"></div>`;}
+function semana(){const l=WT[week];$('view').innerHTML=`<div class="weeks">${W.map((w,i)=>`<button data-w="${i}" style="${i==week?'border-bottom:2px solid var(--ink);font-weight:600':''}">${w}</button>`).join('')}</div><div class="card"><h2>${W[week]}</h2>${l.map((x,i)=>`<label><input type="checkbox" data-c="${week}-${i}" ${done[week+'-'+i]?'checked':''}>${x}</label>`).join('')}<p class="m">Las marcas se borran al cerrar la página.</p></div>`;}
+function mapa(){$('view').innerHTML='<div class="box"><b>Candidato</b><br>↓<br><b>Gerente de Campaña</b><br>↓<br>coordina los equipos</div>'+['Dirección','Mensaje','Territorio','Operación','Soporte'].map(g=>`<div class="g">${g}</div><div class="grid">${R.map((r,i)=>r[2]==g?`<button class="${r[2]}" data-r="${i}">${I[i]}<span>${r[1]}</span></button>`:'').join('')}</div>`).join('');}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.t!=null){sel=null;go(+d.t)}else if(d.r!=null){sel=+d.r;go(0);scrollTo(0,0)}else if('back'in d){sel=null;go(0)}else if('again'in d){order=[];go(3)}else if(d.w!=null){week=+d.w;go(4)}else if('next'in d){q++;caso()}
+ else if('list'in d){const all=[...R.map(r=>r[1]),...X.map(x=>x[0])],m=all.filter((_,i)=>team[i]);$('out').innerHTML=`<div class="box"><b>${m.length} roles elegidos</b><p>${m.join('<br>')||'Aún no ha marcado ninguno.'}</p></div>`}
+ else if(d.a!=null){const c=C[order[q]],ok=+d.a==c[1];if(ok)pts++;document.querySelectorAll('[data-a]').forEach(x=>{x.disabled=true;if(+x.dataset.a==c[1])x.style.cssText='border:2px solid var(--ac)'});$('fb').innerHTML=`<div class="box"><b>${ok?'¡Correcto!':'Le toca a '+R[c[1]][1]+'.'}</b><p>${c[3]}</p><button class="act" data-next>Siguiente →</button></div>`;}});
+document.addEventListener('change',e=>{if(e.target.dataset.c)done[e.target.dataset.c]=e.target.checked;if(e.target.dataset.e)team[e.target.dataset.e]=e.target.checked});
+go(0);
+</script></body></html>
